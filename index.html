@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arjun Architects | Premium Architectural Designer & Construction</title>
+    <meta name="description" content="Arjun Architects in Kollegala, Karnataka offers premium architectural design, interior design, and professional construction supervision. 5.0 Star rated designs. We Build Your Dream.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Blueprint SVG Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <svg class="blueprint-svg" viewBox="0 0 200 200" width="120" height="120">
+                <!-- SVG path for blueprint grid background -->
+                <defs>
+                    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255, 255, 255, 0.07)" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="none" />
+                
+                <!-- Stylized Logo "A" and Crown Drawing Path -->
+                <!-- The Crown -->
+                <path class="draw-path crown" d="M 60 70 L 70 50 L 85 62 L 100 40 L 115 62 L 130 50 L 140 70 Z" fill="none" stroke="#C5A03C" stroke-width="2.5" />
+                <path class="draw-path crown-band" d="M 70 70 C 85 78, 115 78, 130 70" fill="none" stroke="#C5A03C" stroke-width="2" />
+                <!-- The main "A" structure -->
+                <path class="draw-path letter-a" d="M 70 150 L 70 90 C 70 70, 130 70, 130 90 L 130 150 M 70 115 L 130 115" fill="none" stroke="#142144" stroke-width="6" stroke-linecap="round" />
+                <!-- Inner Arch -->
+                <path class="draw-path inner-arch" d="M 85 115 C 85 100, 115 100, 115 115" fill="none" stroke="#142144" stroke-width="3" />
+                <!-- Tiny Window -->
+                <rect class="draw-path logo-window" x="110" y="122" width="10" height="10" rx="1" fill="none" stroke="#142144" stroke-width="1.5" />
+                <!-- Small door at bottom -->
+                <path class="draw-path logo-door" d="M 82 150 L 82 135 L 94 135 L 94 150" fill="none" stroke="#142144" stroke-width="1.5" />
+            </svg>
+            <div class="preloader-text-wrap">
+                <h2 class="preloader-brand">ARJUN ARCHITECTS</h2>
+                <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+                <p class="preloader-motto">We Build Your Dream...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Glassmorphic Navigation -->
+    <header class="navbar-header" id="navbar">
+        <div class="navbar-container">
+            <a href="#" class="nav-logo" id="logo-link">
+                <!-- Inline mini logo with colors matching branding -->
+                <svg viewBox="0 0 100 100" class="logo-icon">
+                    <path class="logo-svg-crown" d="M 30 35 L 35 25 L 42 31 L 50 20 L 58 31 L 65 25 L 70 35 Z" fill="#C5A03C" />
+                    <path class="logo-svg-crown-band" d="M 35 35 C 42 39, 58 39, 65 35" fill="none" stroke="#C5A03C" stroke-width="1" />
+                    <path class="logo-svg-a" d="M 35 75 L 35 45 C 35 35, 65 35, 65 45 L 65 75 M 35 58 L 65 58" fill="none" stroke="#142144" stroke-width="4.5" stroke-linecap="round" />
+                    <rect x="55" y="62" width="6" height="6" rx="0.5" fill="#142144" />
+                    <path d="M 41 75 L 41 68 L 47 68 L 47 75" fill="none" stroke="#142144" stroke-width="1" />
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">ARJUN</span>
+                    <span class="logo-subtitle">ARCHITECTS</span>
+                </div>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#portfolio" class="nav-link">Portfolio</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#appointment" class="nav-link">Book Consult</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#appointment" class="btn-nav-cta">Book Now <i class="fa-solid fa-calendar-check"></i></a>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <!-- Technical blueprint grid animated via CSS -->
+            <div class="blueprint-grid-overlay"></div>
+            
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="rating-badge" id="hero-rating-badge">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span>5.0 Star Rated Architecture Studio</span>
+                    </div>
+                    
+                    <h1 class="hero-title" id="hero-title">
+                        We Build Your <span class="accent-glow">Dream</span>
+                    </h1>
+                    
+                    <p class="hero-lead" id="hero-subtitle">
+                        Award-winning structural designs, bespoke interiors, and dedicated turnkey construction management in Kollegala, Karnataka. Let's sculpt your ideal spaces.
+                    </p>
+                    
+                    <div class="hero-ctas" id="hero-ctas">
+                        <a href="#appointment" class="btn-primary">Schedule Consultation <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#portfolio" class="btn-secondary">Explore Masterpieces</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual" id="hero-visual">
+                    <div class="hero-card-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Arjun Architects Luxury Design" class="hero-img">
+                        <div class="hero-floating-stat glass">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-lbl">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span class="scroll-text">Scroll to explore</span>
+                <div class="mouse-icon">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number-wrap">
+                        <span class="counter" data-target="19">0</span>
+                    </div>
+                    <p class="stat-desc">5.0 Star Reviews on Google Maps</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number-wrap">
+                        <span class="counter" data-target="150">0</span><span class="counter-plus">+</span>
+                    </div>
+                    <p class="stat-desc">Completed Residential & Commercial Designs</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number-wrap">
+                        <span class="counter" data-target="8">0</span><span class="counter-plus">pm</span>
+                    </div>
+                    <p class="stat-desc">Daily Service Hours (Open Till 8 PM)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="about-grid">
+                    <div class="about-image-column animate-on-scroll">
+                        <div class="image-stack">
+                            <div class="image-stack-item image-stack-item-top">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Architect Blueprint Draft" class="about-photo">
+                            </div>
+                            <div class="image-stack-item image-stack-item-bottom">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern House Elevation" class="about-photo">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-text-column animate-on-scroll">
+                        <div class="section-tag">About Arjun Architects</div>
+                        <h2 class="section-heading">Transforming Spaces into Beautiful Homes</h2>
+                        
+                        <p class="about-paragraph">
+                            Based out of Kollegala, Karnataka, **Arjun Architects** has established a stellar reputation for delivering spectacular and functional spatial experiences. Spearheaded by lead architects <strong>Nagarjun</strong> and <strong>Dinesh</strong>, the team excels at collaborating closely with clients throughout the design and structural planning stages.
+                        </p>
+                        
+                        <p class="about-paragraph">
+                            Our architecture studio prides itself on three core pillars: <strong>sincerity, honesty, and extreme creativity</strong>. We don't just sketch structures; we construct livable art tailored to your lifestyle, climate conditions, and future needs.
+                        </p>
+                        
+                        <ul class="about-features">
+                            <li><i class="fa-solid fa-square-check feature-icon"></i> <strong>Cooperative Design:</strong> Iterative drafts that reflect your direct requirements.</li>
+                            <li><i class="fa-solid fa-square-check feature-icon"></i> <strong>Dedicated Execution:</strong> Direct collaboration with builders, contractors, and inspectors.</li>
+                            <li><i class="fa-solid fa-square-check feature-icon"></i> <strong>Honest Valuation:</strong> Zero hidden charges, accurate material estimates.</li>
+                        </ul>
+                        
+                        <div class="about-cta-wrapper">
+                            <a href="#appointment" class="btn-primary">Connect with Nagarjun Sir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <div class="section-tag center">Our Expertise</div>
+                    <h2 class="section-heading center text-white">Full-Suite Architectural Solutions</h2>
+                    <p class="section-subheading center">From raw terrain blueprint design to key-in-hand execution, we offer comprehensive services.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon-bg">
+                            <i class="fa-solid fa-pencil-ruler"></i>
+                        </div>
+                        <h3 class="service-title">Architectural Design</h3>
+                        <p class="service-desc">
+                            Custom 2D layout planning, 3D modern structural elevations, and elevation drafts designed to maximize light, natural ventilation, and space.
+                        </p>
+                        <ul class="service-bullets">
+                            <li>Elevation Renderings</li>
+                            <li>Structural Layout Drafts</li>
+                            <li>Vaastu Compliance Check</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon-bg">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="service-title">Interior Design</h3>
+                        <p class="service-desc">
+                            Bespoke interior space design utilizing premium materiality, custom furniture, false-ceiling planning, lighting arrangements, and color systems.
+                        </p>
+                        <ul class="service-bullets">
+                            <li>Modular Kitchen Design</li>
+                            <li>Living Area Transformations</li>
+                            <li>Modern Office Ambiance</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="service-card animate-on-scroll">
+                        <div class="service-icon-bg">
+                            <i class="fa-solid fa-trowel-bricks"></i>
+                        </div>
+                        <h3 class="service-title">Construction Supervision</h3>
+                        <p class="service-desc">
+                            On-site supervision and consultation by Arjun Sir's team of engineers to ensure materials, techniques, and timelines align perfectly with blueprints.
+                        </p>
+                        <ul class="service-bullets">
+                            <li>Site Inspection Reports</li>
+                            <li>Material Quality Checks</li>
+                            <li>Contractor Coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Showcase Section -->
+        <section id="portfolio" class="portfolio-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <div class="section-tag center">Our Work</div>
+                    <h2 class="section-heading center">Selected Masterpieces</h2>
+                    <p class="section-subheading center">Explore recent residential and commercial projects constructed and conceptualized by our firm.</p>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="portfolio-filters animate-on-scroll">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="residential">Residential</button>
+                    <button class="filter-btn" data-filter="commercial">Commercial</button>
+                    <button class="filter-btn" data-filter="interior">Interiors</button>
+                </div>
+                
+                <!-- Masonry Gallery -->
+                <div class="portfolio-grid animate-on-scroll">
+                    <!-- Project 1 (Residential) -->
+                    <div class="portfolio-item residential">
+                        <div class="portfolio-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern Residential Villa" class="portfolio-img">
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-info">
+                                    <span class="portfolio-cat">Residential Villa</span>
+                                    <h4 class="portfolio-title">The Royal Residence</h4>
+                                    <p class="portfolio-loc">Kollegala, KA</p>
+                                    <button class="btn-portfolio-zoom"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 (Commercial) -->
+                    <div class="portfolio-item commercial">
+                        <div class="portfolio-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Corporate Office Hub" class="portfolio-img">
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-info">
+                                    <span class="portfolio-cat">Commercial Office</span>
+                                    <h4 class="portfolio-title">Arjun Office Ambience</h4>
+                                    <p class="portfolio-loc">Kollegala, KA</p>
+                                    <button class="btn-portfolio-zoom"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 (Interior) -->
+                    <div class="portfolio-item interior">
+                        <div class="portfolio-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Bespoke Living Space" class="portfolio-img">
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-info">
+                                    <span class="portfolio-cat">Modern Interior</span>
+                                    <h4 class="portfolio-title">Minimalist Living Space</h4>
+                                    <p class="portfolio-loc">Kollegala, KA</p>
+                                    <button class="btn-portfolio-zoom"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 4 (Residential) -->
+                    <div class="portfolio-item residential">
+                        <div class="portfolio-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Eco Villa Architecture" class="portfolio-img">
+                            <div class="portfolio-overlay">
+                                <div class="portfolio-info">
+                                    <span class="portfolio-cat">Residential Villa</span>
+                                    <h4 class="portfolio-title">The Canopy Villa</h4>
+                                    <p class="portfolio-loc">Chamarajanagar, KA</p>
+                                    <button class="btn-portfolio-zoom"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials/Google Reviews Section -->
+        <section id="testimonials" class="testimonials-section">
+            <div class="section-container">
+                <div class="section-header animate-on-scroll">
+                    <div class="section-tag center">Testimonials</div>
+                    <h2 class="section-heading center">What Our Clients Say</h2>
+                    <p class="section-subheading center">Real, verified customer experiences from our Google Maps Profile (5.0 rating overall).</p>
+                </div>
+                
+                <div class="reviews-slider-container animate-on-scroll">
+                    <div class="reviews-wrapper" id="reviews-wrapper">
+                        <!-- Review 1 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <span>HK</span>
+                                </div>
+                                <div class="reviewer-meta">
+                                    <h4 class="reviewer-name">Harshan Kumar m</h4>
+                                    <p class="review-time">7 months ago</p>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-body">
+                                <p>"Best place for Architectural construction, Office ambience & the way Nagarjun sir cooperative with our design process is great.... Best in locality."</p>
+                            </div>
+                            <div class="review-google-badge">
+                                <i class="fa-brands fa-google"></i> Maps Review
+                            </div>
+                        </div>
+                        
+                        <!-- Review 2 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <span>VK</span>
+                                </div>
+                                <div class="reviewer-meta">
+                                    <h4 class="reviewer-name">vinay kumar</h4>
+                                    <p class="review-time">3 years ago</p>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-body">
+                                <p>"One of the best team I've come across. They're very friendly & understanding. They come up with very unique ideas & patiently work with you in achieving your desired results. All the best to you Arjun."</p>
+                            </div>
+                            <div class="review-google-badge">
+                                <i class="fa-brands fa-google"></i> Maps Review
+                            </div>
+                        </div>
+                        
+                        <!-- Review 3 -->
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-avatar">
+                                    <span>NP</span>
+                                </div>
+                                <div class="reviewer-meta">
+                                    <h4 class="reviewer-name">Nadhi photography</h4>
+                                    <p class="review-time">a year ago</p>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-body">
+                                <p>"Arjun Architect and Dinesh transformed our space into a beautiful home. The entire team is extremely creative, hardworking and dedicated. The highlight is their sincerity and honesty. Thanks for helping us wake up with smile each day..."</p>
+                            </div>
+                            <div class="review-google-badge">
+                                <i class="fa-brands fa-google"></i> Maps Review
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Dots Navigation -->
+                    <div class="slider-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Scheduling Section -->
+        <section id="appointment" class="appointment-section">
+            <div class="section-container">
+                <div class="appointment-card animate-on-scroll">
+                    <div class="appointment-grid">
+                        <!-- Left pane: CTA info -->
+                        <div class="appointment-info-pane">
+                            <div class="section-tag text-white">Direct Booking</div>
+                            <h3 class="appointment-heading">Schedule Your Design Consultation</h3>
+                            <p class="appointment-text">
+                                Pick a date, choose a service, and book a consultation with Nagarjun Sir's team. We'll map out your project timelines and cost estimations in person or over an online brief.
+                            </p>
+                            <div class="quick-contact-info">
+                                <div class="contact-item">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <div>
+                                        <h4>Call Direct</h4>
+                                        <p>091132 25921</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <div>
+                                        <h4>Business Hours</h4>
+                                        <p>Mon - Sat: 9:00 AM - 8:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right pane: Multi-step form -->
+                        <div class="appointment-form-pane" id="booking-system-root">
+                            <!-- Multi-step headers -->
+                            <div class="form-steps-header">
+                                <div class="step-indicator active" data-step="1">
+                                    <span class="step-num">1</span>
+                                    <span class="step-lbl">Service</span>
+                                </div>
+                                <div class="step-indicator" data-step="2">
+                                    <span class="step-num">2</span>
+                                    <span class="step-lbl">Date & Time</span>
+                                </div>
+                                <div class="step-indicator" data-step="3">
+                                    <span class="step-num">3</span>
+                                    <span class="step-lbl">Details</span>
+                                </div>
+                            </div>
+                            
+                            <form id="appointment-form" novalidate>
+                                <!-- Step 1 Content: Services Selection -->
+                                <div class="form-step-content active" id="step-1-content">
+                                    <h4 class="step-title">Select Consultation Type</h4>
+                                    <div class="service-selection-grid">
+                                        <label class="service-option-card">
+                                            <input type="radio" name="consultation_type" value="Architectural Blueprint Design" checked>
+                                            <div class="option-card-inner">
+                                                <i class="fa-solid fa-pen-nib"></i>
+                                                <h5>Blueprint & Design</h5>
+                                                <p>Site layout planning & elevation drafts</p>
+                                            </div>
+                                        </label>
+                                        <label class="service-option-card">
+                                            <input type="radio" name="consultation_type" value="Interior Consultation">
+                                            <div class="option-card-inner">
+                                                <i class="fa-solid fa-chair"></i>
+                                                <h5>Interior Styling</h5>
+                                                <p>Materiality selection & furniture planning</p>
+                                            </div>
+                                        </label>
+                                        <label class="service-option-card">
+                                            <input type="radio" name="consultation_type" value="Site Inspection & Turnkey">
+                                            <div class="option-card-inner">
+                                                <i class="fa-solid fa-helmet-safety"></i>
+                                                <h5>On-site Inspection</h5>
+                                                <p>Engineering checks and contractor coordination</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn-primary btn-next-step">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 2 Content: Calendar -->
+                                <div class="form-step-content" id="step-2-content">
+                                    <h4 class="step-title">Select Date & Time Slot</h4>
+                                    <div class="calendar-picker-wrapper">
+                                        <!-- Custom Interactive Calendar -->
+                                        <div class="custom-calendar" id="calendar">
+                                            <div class="calendar-header">
+                                                <button type="button" id="prev-month-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                                                <span class="calendar-month-year" id="calendar-month-year">June 2026</span>
+                                                <button type="button" id="next-month-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                            </div>
+                                            <div class="calendar-weekdays">
+                                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                                            </div>
+                                            <div class="calendar-days" id="calendar-days">
+                                                <!-- Dynamic JS inserted days -->
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Time slots -->
+                                        <div class="time-slots-container">
+                                            <h5>Available Slots (Business Hours)</h5>
+                                            <div class="time-slots-grid" id="time-slots-grid">
+                                                <button type="button" class="time-slot-btn" data-time="10:00 AM">10:00 AM</button>
+                                                <button type="button" class="time-slot-btn" data-time="11:30 AM">11:30 AM</button>
+                                                <button type="button" class="time-slot-btn" data-time="02:00 PM">02:00 PM</button>
+                                                <button type="button" class="time-slot-btn" data-time="03:30 PM">03:30 PM</button>
+                                                <button type="button" class="time-slot-btn" data-time="05:00 PM">05:00 PM</button>
+                                                <button type="button" class="time-slot-btn" data-time="06:30 PM">06:30 PM</button>
+                                            </div>
+                                            <!-- Hidden inputs to track selections -->
+                                            <input type="hidden" id="selected-date" name="selected_date" required>
+                                            <input type="hidden" id="selected-time" name="selected_time" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn-secondary btn-prev-step"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                                        <button type="button" class="btn-primary btn-next-step" id="btn-goto-step-3" disabled>Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 3 Content: Form details -->
+                                <div class="form-step-content" id="step-3-content">
+                                    <h4 class="step-title">Your Details</h4>
+                                    <div class="input-fields-grid">
+                                        <div class="form-field">
+                                            <label for="client-name">Full Name *</label>
+                                            <input type="text" id="client-name" name="client_name" placeholder="John Doe" required>
+                                            <span class="field-error-msg">Name is required</span>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="client-phone">Phone Number *</label>
+                                            <input type="tel" id="client-phone" name="client_phone" placeholder="091132 25921" required>
+                                            <span class="field-error-msg">Phone number is required</span>
+                                        </div>
+                                        <div class="form-field">
+                                            <label for="client-email">Email Address</label>
+                                            <input type="email" id="client-email" name="client_email" placeholder="john@example.com">
+                                        </div>
+                                        <div class="form-field full-width">
+                                            <label for="client-message">Brief Description of Project (Site area, requirements) *</label>
+                                            <textarea id="client-message" name="client_message" rows="3" placeholder="I have a 30x40 site near Kollegala and need a modern 3BHK design..." required></textarea>
+                                            <span class="field-error-msg">Description is required</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn-secondary btn-prev-step"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                                        <button type="submit" class="btn-primary" id="btn-submit-booking">Book Consultation <i class="fa-solid fa-check"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <!-- Success State Screen (hidden initially) -->
+                            <div class="booking-success-screen" id="booking-success-screen">
+                                <div class="success-icon-wrap">
+                                    <div class="checkmark-circle">
+                                        <div class="checkmark draw"></div>
+                                    </div>
+                                </div>
+                                <h3>Appointment Requested!</h3>
+                                <p class="success-sub">Nagarjun Sir's team will contact you shortly to confirm the scheduled slot.</p>
+                                <div class="summary-receipt">
+                                    <div class="receipt-row">
+                                        <span>Consultation:</span>
+                                        <strong id="receipt-service">-</strong>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>Date & Time:</span>
+                                        <strong id="receipt-datetime">-</strong>
+                                    </div>
+                                    <div class="receipt-row">
+                                        <span>Client Name:</span>
+                                        <strong id="receipt-name">-</strong>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-secondary" id="btn-reset-booking">Book Another Slot</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact details & Map section -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <div class="contact-grid">
+                    <div class="contact-info-col animate-on-scroll">
+                        <div class="section-tag">Find Us</div>
+                        <h2 class="section-heading">Visit Our Studio</h2>
+                        <p class="contact-lead">Have questions? Stop by our Kollegala office to speak with Arjun Sir or Dinesh in person.</p>
+                        
+                        <div class="details-list">
+                            <div class="details-card">
+                                <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div>
+                                    <h5>Office Address</h5>
+                                    <p>1/276, Peace Park Road, near Bank of Baroda, Kollegala, Karnataka 571440</p>
+                                </div>
+                            </div>
+                            
+                            <div class="details-card">
+                                <div class="card-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <h5>Call Office</h5>
+                                    <p>091132 25921</p>
+                                </div>
+                            </div>
+                            
+                            <div class="details-card">
+                                <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <h5>Timings</h5>
+                                    <p>Monday - Saturday: 9:00 AM - 8:00 PM <br>Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-map-col animate-on-scroll">
+                        <div class="map-card glass">
+                            <!-- Custom mockup styled map container -->
+                            <div class="mock-map">
+                                <div class="map-marker-pin">
+                                    <div class="pin"></div>
+                                    <div class="pulse"></div>
+                                </div>
+                                <div class="mock-map-controls">
+                                    <button class="zoom-in"><i class="fa-solid fa-plus"></i></button>
+                                    <button class="zoom-out"><i class="fa-solid fa-minus"></i></button>
+                                </div>
+                                <div class="map-card-address-flyout">
+                                    <h6>Arjun Architects</h6>
+                                    <span>5.0 <i class="fa-solid fa-star text-gold"></i> (19 reviews)</span>
+                                    <a href="https://maps.app.goo.gl/SsEBUbRHmF6cVF527" target="_blank" class="map-direct-btn">Get Directions <i class="fa-solid fa-directions"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-row-top">
+                <div class="footer-branding">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 100" class="logo-icon-footer">
+                            <path d="M 30 35 L 35 25 L 42 31 L 50 20 L 58 31 L 65 25 L 70 35 Z" fill="#C5A03C" />
+                            <path d="M 35 35 C 42 39, 58 39, 65 35" fill="none" stroke="#C5A03C" stroke-width="1" />
+                            <path d="M 35 75 L 35 45 C 35 35, 65 35, 65 45 L 65 75 M 35 58 L 65 58" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+                        </svg>
+                        <div class="logo-text-footer">
+                            <span class="logo-title-f">ARJUN</span>
+                            <span class="logo-subtitle-f">ARCHITECTS</span>
+                        </div>
+                    </div>
+                    <p class="footer-about-text">We craft bespoke architectural designs, functional floor layout grids, and turn concepts into structural reality in Kollegala, Karnataka.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h5>Quick Navigation</h5>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About Studio</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#portfolio">Selected Portfolios</a></li>
+                        <li><a href="#appointment">Schedule Consult</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h5>Call & Connect</h5>
+                    <p><i class="fa-solid fa-phone footer-icon"></i> 091132 25921</p>
+                    <p><i class="fa-solid fa-map-marker-alt footer-icon"></i> Near Bank of Baroda, Kollegala</p>
+                    <p><i class="fa-solid fa-envelope footer-icon"></i> contact@arjunarchitects.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-row-bottom">
+                <p>&copy; 2026 Arjun Architects. All rights reserved.</p>
+                <!-- Required Signature with Interactive Popup Credit -->
+                <div class="dev-signature-wrapper" id="dev-signature-container">
+                    <span class="dev-signature-trigger" id="dev-signature-trigger">Developed by <strong class="dev-webee">WEBEE DEVELOPERS</strong></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Lightbox Modal for Portfolio -->
+    <div id="portfolio-lightbox" class="lightbox-modal" aria-hidden="true">
+        <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Zoomed view">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- WebEE Developers Interactive Bottom Popup Notification -->
+    <div class="webee-popup-card" id="webee-popup-card">
+        <button class="webee-popup-close" id="webee-popup-close-btn">&times;</button>
+        <div class="webee-popup-glow"></div>
+        <div class="webee-popup-icon">
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <div class="webee-popup-body">
+            <span class="webee-popup-tag">Design & Development</span>
+            <h4>WEBEE DEVELOPERS</h4>
+            <p>We build award-winning animated websites with flawless user experience.</p>
+            <div class="webee-popup-action">
+                <a href="#" class="webee-btn">Let's Connect <i class="fa-solid fa-fire"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP for Smooth scroll-linked animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Main JS Application script -->
+    <script src="app.js"></script>
+</body>
+</html>
