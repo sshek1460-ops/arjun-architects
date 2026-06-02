@@ -1,7 +1,8 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useEffect, useState } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { X } from "lucide-react"
@@ -24,12 +25,18 @@ export default function ProjectGallery() {
   const [active, setActive] = useState("All")
   const [selected, setSelected] = useState<null | typeof projects[0]>(null)
 
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    gsap.fromTo(".proj-title", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 85%", toggleActions: "play none none none" } })
+  }, { scope: ref })
+
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".proj", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top bottom-=80" } })
-    }, ref)
-    return () => ctx.revert()
+    const h = () => ScrollTrigger.refresh()
+    window.addEventListener("load", h); window.addEventListener("resize", h)
+    return () => { window.removeEventListener("load", h); window.removeEventListener("resize", h) }
   }, [])
+
+  useEffect(() => { ScrollTrigger.refresh() }, [active])
 
   const filtered = active === "All" ? projects : projects.filter(p => p.category === active)
 
@@ -37,10 +44,8 @@ export default function ProjectGallery() {
     <section ref={ref} id="projects" className="py-24 md:py-32 relative bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12 space-y-4">
-          <span className="text-xs tracking-[0.2em] uppercase text-brand-gold font-semibold">Portfolio</span>
-          <h2 className="font-display text-4xl md:text-5xl text-brand-navy">
-            Our{" "}<span className="text-brand-gold">Projects</span>
-          </h2>
+          <span className="proj-title text-xs tracking-[0.2em] uppercase text-brand-gold font-semibold">Portfolio</span>
+          <h2 className="proj-title font-display text-4xl md:text-5xl text-brand-navy">Our{" "}<span className="text-brand-gold">Projects</span></h2>
         </div>
         <div className="flex justify-center gap-3 mb-10">
           {categories.map(c => (
@@ -51,10 +56,15 @@ export default function ProjectGallery() {
           ))}
         </div>
         <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence>
+          <AnimatePresence mode="popLayout">
             {filtered.map(p => (
-              <motion.div key={p.title} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="proj group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer"
-                onClick={() => setSelected(p)} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300 }}>
+              <motion.div key={p.title} layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="group relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer hover:-translate-y-1 transition-transform duration-300"
+                onClick={() => setSelected(p)}
+                whileHover={{ y: -4 }}>
                 <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">

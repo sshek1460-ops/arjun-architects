@@ -1,8 +1,8 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useEffect, useState } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { motion } from "framer-motion"
+import { useGSAP } from "@gsap/react"
 import { Calculator, IndianRupee } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,11 +19,17 @@ export default function EstimateSection() {
   const [floors, setFloors] = useState(1)
   const [style, setStyle] = useState<"Modern" | "Traditional" | "Luxury">("Modern")
 
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    gsap.fromTo(".est-title", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 85%", toggleActions: "play none none none" } })
+    gsap.fromTo(".est-controls", { x: -80, opacity: 0 }, { x: 0, opacity: 1, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 85%", end: "top 25%", scrub: 1 } })
+    gsap.fromTo(".est-result", { x: 80, opacity: 0, scale: 0.95 }, { x: 0, opacity: 1, scale: 1, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top 85%", end: "top 25%", scrub: 1 } })
+  }, { scope: ref })
+
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".est", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: "top bottom-=80" } })
-    }, ref)
-    return () => ctx.revert()
+    const h = () => ScrollTrigger.refresh()
+    window.addEventListener("load", h); window.addEventListener("resize", h)
+    return () => { window.removeEventListener("load", h); window.removeEventListener("resize", h) }
   }, [])
 
   const r = rates[style]
@@ -36,14 +42,12 @@ export default function EstimateSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal via-brand-navy/5 to-brand-charcoal pointer-events-none" />
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="text-center mb-16 space-y-4">
-          <span className="text-xs tracking-[0.2em] uppercase text-brand-gold font-semibold">Estimate</span>
-          <h2 className="font-display text-4xl md:text-5xl text-white">
-            Instant{" "}<span className="text-brand-gold">Cost Estimate</span>
-          </h2>
+          <span className="est-title text-xs tracking-[0.2em] uppercase text-brand-gold font-semibold">Estimate</span>
+          <h2 className="est-title font-display text-4xl md:text-5xl text-white">Instant{" "}<span className="text-brand-gold">Cost Estimate</span></h2>
           <p className="text-brand-silver/60 max-w-xl mx-auto">Get a rough estimate for your project in seconds. Adjust the sliders and see the price range update live.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto items-start">
-          <div className="est space-y-6 bg-brand-navy/40 border border-brand-silver/10 rounded-2xl p-8">
+          <div className="est-controls space-y-6 bg-brand-navy/40 border border-brand-silver/10 rounded-2xl p-8">
             <div>
               <label className="text-sm text-brand-silver/80 mb-2 block">Plot Size: <strong className="text-brand-gold">{plot} sq.ft</strong></label>
               <input type="range" min={600} max={5000} step={100} value={plot} onChange={e => setPlot(Number(e.target.value))}
@@ -68,8 +72,7 @@ export default function EstimateSection() {
               </div>
             </div>
           </div>
-          <motion.div className="est bg-brand-navy/40 border border-brand-gold/20 rounded-2xl p-8 text-center" key={`${plot}-${floors}-${style}`}
-            initial={{ scale: 0.95 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200 }}>
+          <div className="est-result bg-brand-navy/40 border border-brand-gold/20 rounded-2xl p-8 text-center">
             <div className="flex items-center justify-center gap-2 text-brand-gold mb-2"><Calculator className="w-5 h-5" /><span className="text-xs tracking-widest uppercase font-semibold">Estimated Range</span></div>
             <div className="font-display text-3xl md:text-4xl text-white mb-2">
               <span className="text-brand-gold">₹{(low / 100000).toFixed(1)}L</span>
@@ -82,7 +85,7 @@ export default function EstimateSection() {
                 <IndianRupee className="w-4 h-4" /> Get Detailed Quote
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
